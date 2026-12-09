@@ -68,3 +68,19 @@ The trace file must contain bucket configuration, registered tokens, and simulat
 ## Technologies
 
 Java, HashMap, API Security, Access Control, Input Validation, Computer Networking.
+
+## Testing and Verification
+
+The security engine was compiled and executed using `sample-trace.txt`. All six requests produced the expected security decisions.
+
+```text
+ALLOW req=0 ip=192.0.2.1 user=alice method=GET path=/users/alice status=200
+DENY req=1 ip=192.0.2.1 method=GET path=/users/bob status=403 reason=BOLA_FORBIDDEN
+DENY req=2 ip=192.0.2.1 method=GET path=/users/alice status=401 reason=UNAUTHENTICATED
+ALLOW req=3 ip=192.0.2.1 user=alice method=POST path=/orders/alice status=200
+DENY req=4 ip=192.0.2.1 method=POST path=/orders/alice status=400 reason=SCHEMA_INVALID
+DENY req=5 ip=192.0.2.1 method=GET path=/users/alice status=429 reason=RATE_LIMIT
+STATS total=6 allowed=2 denied=4 rate_limited=1 auth_denied=2 schema_denied=1
+```
+
+These results demonstrate that the engine accepts valid requests while rejecting unauthorized resource access, invalid authentication tokens, malformed request bodies, and requests exceeding the configured rate limit.

@@ -1,0 +1,10 @@
+BUCKET 5 1.0
+TOKEN alice-token alice user
+TOKEN bob-token bob user
+
+REQ 0 192.0.2.1 alice-token GET /users/alice -
+REQ 0 192.0.2.1 alice-token GET /users/bob -
+REQ 0 192.0.2.1 invalid-token GET /users/alice -
+REQ 0 192.0.2.1 alice-token POST /orders/alice item=book;amount=2
+REQ 0 192.0.2.1 alice-token POST /orders/alice item=book;amount=-5
+REQ 0 192.0.2.1 alice-token GET /users/alice -
